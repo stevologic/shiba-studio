@@ -87,7 +87,12 @@ async function main() {
     lib.preferMarkdownDocUrl('https://docs.anthropic.com/en/docs/agents'),
     'https://docs.anthropic.com/en/docs/agents',
   );
+  assert.equal(
+    lib.preferMarkdownDocUrl('https://docs.grok.com/developers/guides/live-search'),
+    'https://docs.grok.com/developers/guides/live-search.md',
+  );
   assert.equal(lib.fetchHostAllowed('https://docs.x.ai/developers/models'), true);
+  assert.equal(lib.fetchHostAllowed('https://docs.grok.com/developers/guides/live-search.md'), true);
   assert.equal(lib.fetchHostAllowed('https://code.claude.com/docs/en/overview'), true);
   assert.equal(lib.fetchHostAllowed('https://platform.claude.com/docs/en/agents-and-tools/overview'), true);
   assert.equal(lib.fetchHostAllowed('https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork'), true);

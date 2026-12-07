@@ -22,6 +22,7 @@ const STALE_UNATTENDED_MODELS = new Set([
 
 export const FETCH_HOST_ALLOWLIST = [
   "docs.x.ai",
+  "docs.grok.com",
   "x.ai",
   "docs.anthropic.com",
   "platform.claude.com",
@@ -177,7 +178,7 @@ export function preferMarkdownDocUrl(url) {
   }
   if (parsed.protocol !== "https:") return raw;
   const host = parsed.hostname.toLowerCase();
-  if (host !== "docs.x.ai") return raw;
+  if (host !== "docs.x.ai" && host !== "docs.grok.com") return raw;
   const pathname = parsed.pathname || "/";
   if (pathname.endsWith(".md") || pathname.endsWith("/")) return raw;
   const leaf = pathname.split("/").pop() || "";
